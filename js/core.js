@@ -149,6 +149,7 @@ window.Z = window.Z || {};
           if (raw) { const o = JSON.parse(raw); this.ws = o.ws; this.orgs = o.orgs || {}; this.texts = o.texts || {}; loaded = !!this.ws; }
         } catch (e) { this.backend = 'memory'; }
       }
+      if (loaded && Z.seed.migrate(this.ws)) { this._dirty.add('ws'); await this.flush(); }
       if (!loaded) { Z.seed.install(this); this._dirty.add('ws'); Object.keys(this.orgs).forEach((k) => this._dirty.add('org-' + k)); Object.keys(this.texts).forEach((k) => this._dirty.add('txt-' + k)); await this.flush(); }
     },
     markWs() { this._dirty.add('ws'); this._schedule(); },

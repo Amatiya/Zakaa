@@ -4,9 +4,9 @@
   const D = (y, m, d) => new Date(Date.UTC(y, m - 1, d, 9, 0)).toISOString();
 
   const USERS = [
-    { id: 'usr_noura', name: 'نورة العتيبي', email: 'noura@afaq.demo', title: 'مديرة الاتصال المؤسسي — أفق' },
+    { id: 'usr_noura', name: 'سارة الخريجي', email: 'sara.k@afaq.demo', title: 'مديرة الاتصال المؤسسي — أفق' },
     { id: 'usr_fahad', name: 'فهد القحطاني', email: 'fahad@afaq.demo', title: 'أخصائي محتوى — أفق' },
-    { id: 'usr_reem', name: 'ريم الشهري', email: 'reem@afaq.demo', title: 'مراجِعة جودة المحتوى — أفق' },
+    { id: 'usr_reem', name: 'سارة المعثم', email: 'sara.m@afaq.demo', title: 'مراجِعة جودة المحتوى — أفق' },
     { id: 'usr_salman', name: 'سلمان الدوسري', email: 'salman@sadeem.demo', title: 'المدير التنفيذي — جمعية سديم' }
   ];
   const MEMBERSHIPS = [
@@ -173,6 +173,13 @@
       s.compliance_rules = defaultRules().slice(0, 3).map((r, i) => ({ id: 'cr_s' + i, created_at: D(2025, 6, 1), ...r, organization_id: 'org_sadeem' }));
       store.orgs = { org_afaq: a, org_sadeem: s };
       store.texts = Object.assign({}, T, TEXT_SADEEM);
+    },
+    // bring previously saved workspaces in line with the current demo persona names
+    migrate(ws) {
+      if (!ws || !ws.users) return false;
+      let changed = false;
+      USERS.forEach((u) => { const x = ws.users.find((y) => y.id === u.id); if (x && (x.name !== u.name || x.email !== u.email)) { x.name = u.name; x.email = u.email; changed = true; } });
+      return changed;
     },
     defaultRules,
     sampleDocsFor
